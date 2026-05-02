@@ -1,0 +1,1 @@
+UPDATE kg_knowledge_point SET introduction='Machine Learning is a branch of AI that enables computers to learn from data. Workflow: Data Collection -> Preprocessing -> Feature Engineering -> Model Training -> Evaluation -> Deployment. Three types: Supervised, Unsupervised, Reinforcement Learning.' WHERE id=7;

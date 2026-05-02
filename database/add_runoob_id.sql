@@ -1,0 +1,1 @@
+UPDATE kg_knowledge_point SET external_links='[{"title":"菜鸟教程机器学习","url":"https://www.runoob.com/ml/ml-tutorial.html","description":"菜鸟教程机器学习完整教程，包含算法讲解和代码示例","icon":"el-icon-document","rating":5,"tag":"在线教程","featured":true}]' WHERE id=7;

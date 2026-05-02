@@ -1,0 +1,32 @@
+CREATE TABLE IF NOT EXISTS kg_learning_roadmap (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '主键ID',
+    name VARCHAR(100) NOT NULL COMMENT '路线名称',
+    description TEXT COMMENT '路线描述',
+    icon VARCHAR(50) COMMENT '图标类名',
+    color VARCHAR(20) COMMENT '主题颜色',
+    bg_color VARCHAR(20) COMMENT '背景颜色',
+    order_num INT DEFAULT 0 COMMENT '排序序号',
+    status TINYINT DEFAULT 1 COMMENT '状态：0-禁用，1-启用',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) COMMENT='学习路线表';
+
+CREATE TABLE IF NOT EXISTS kg_roadmap_topic (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '主键ID',
+    roadmap_id BIGINT NOT NULL COMMENT '路线ID',
+    name VARCHAR(100) NOT NULL COMMENT '主题名称',
+    order_num INT DEFAULT 0 COMMENT '排序序号',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_roadmap_id (roadmap_id)
+) COMMENT='学习路线主题表';
+
+CREATE TABLE IF NOT EXISTS kg_roadmap_item (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '主键ID',
+    topic_id BIGINT NOT NULL COMMENT '主题ID',
+    name VARCHAR(100) NOT NULL COMMENT '知识点名称',
+    order_num INT DEFAULT 0 COMMENT '排序序号',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_topic_id (topic_id)
+) COMMENT='学习路线知识点表';

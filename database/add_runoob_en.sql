@@ -1,0 +1,1 @@
+UPDATE kg_knowledge_point SET external_links='[{"title":"Runoob ML Tutorial","url":"https://www.runoob.com/ml/ml-tutorial.html","description":"Runoob machine learning tutorial with code examples","icon":"el-icon-document","rating":5,"tag":"Online Tutorial","featured":true}]' WHERE id=7;

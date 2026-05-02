@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS competition (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT 'ID',
+    name VARCHAR(200) NOT NULL COMMENT 'name',
+    level VARCHAR(20) NOT NULL DEFAULT 'national' COMMENT 'level',
+    organizer VARCHAR(200) COMMENT 'organizer',
+    description TEXT COMMENT 'description',
+    content TEXT COMMENT 'content',
+    requirements TEXT COMMENT 'requirements',
+    awards TEXT COMMENT 'awards',
+    registration_start DATETIME COMMENT 'registration start',
+    registration_end DATETIME COMMENT 'registration end',
+    competition_start DATETIME COMMENT 'competition start',
+    competition_end DATETIME COMMENT 'competition end',
+    status VARCHAR(20) DEFAULT 'upcoming' COMMENT 'status',
+    cover_image VARCHAR(500) COMMENT 'cover image',
+    attachment_url VARCHAR(500) COMMENT 'attachment url',
+    view_count INT DEFAULT 0 COMMENT 'view count',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT 'create time',
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT 'update time'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
